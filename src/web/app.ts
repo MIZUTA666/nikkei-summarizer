@@ -1,6 +1,8 @@
 // Web版（スマホ）：共有・ブックマークレット・貼り付けで受け取った記事を要約する
 
 import type { ExtractResult } from "../extract";
+import type { ArticleImage } from "../prompt";
+import { fileToImages, MAX_IMAGES } from "./images";
 import { createSummaryView } from "../summary-view";
 import { $, initTabsAndHistory } from "../ui";
 
@@ -20,6 +22,38 @@ function showNotice(msg: string | null) {
 function updateCount() {
   const n = bodyInput.value.trim().length;
   charCount.textContent = n ? `${n.toLocaleString()}字` : "";
+}
+
+// ---- スクリーンショット ----
+
+let images: ArticleImage[] = [];
+
+function renderThumbs() {
+  const thumbs = $("thumbs");
+  thumbs.hidden = images.length === 0;
+  $("image-row").hidden = images.length === 0;
+  $("image-count").textContent = `${images.length}枚（この順番で読み取ります）`;
+  thumbs.innerHTML = "";
+  images.forEach((img, i) => {
+    const div = document.createElement("div");
+    div.className = "thumb";
+    const el = document.createElement("img");
+    el.src = `data:${img.mediaType};base64,${img.data}`;
+    el.alt = `${i + 1}枚目`;
+    const num = document.createElement("span");
+    num.className = "num";
+    num.textContent = String(i + 1);
+    const del = document.createElement("button");
+    del.type = "button";
+    del.textContent = "×";
+    del.title = "この画像を外す";
+    del.addEventListener("click", () => {
+      images.splice(i, 1);
+      renderThumbs();
+    });
+    div.append(el, num, del);
+    thumbs.append(div);
+  });
 }
 
 function setArticle(title: string, body: string, url = "", date?: string) {
@@ -74,7 +108,37 @@ function takeHashPayload(): ExtractResult | null {
   });
   $("run").addEventListener("click", () => {
     showNotice(null);
-    runFromInputs("入力した本文");
+    if (images.length) {
+      view.run({ title: "", url: "", body: "", images }, "スクリーンショット");
+    } else if (bodyInput.value.trim()) {
+      runFromInputs("入力した本文");
+    } else {
+      view.showError("スクショを選ぶか、本文のテキストを貼り付けてください。");
+    }
+  });
+
+  const imageInput = $<HTMLInputElement>("images");
+  imageInput.addEventListener("change", async () => {
+    const files = Array.from(imageInput.files ?? []);
+    imageInput.value = "";
+    if (!files.length) return;
+    view.showError(null);
+    $("image-count").textContent = "読み込み中…";
+    $("image-row").hidden = false;
+    try {
+      for (const f of files) images.push(...(await fileToImages(f)));
+    } catch {
+      view.showError("画像を読み込めませんでした。スクリーンショット（PNG/JPEG）を選んでください。");
+    }
+    if (images.length > MAX_IMAGES) {
+      images = images.slice(0, MAX_IMAGES);
+      showNotice(`画像は${MAX_IMAGES}枚までです。${MAX_IMAGES + 1}枚目以降は使いません。`);
+    }
+    renderThumbs();
+  });
+  $("clear-images").addEventListener("click", () => {
+    images = [];
+    renderThumbs();
   });
   $("clear").addEventListener("click", () => {
     setArticle("", "");
@@ -117,6 +181,8 @@ function takeHashPayload(): ExtractResult | null {
       incomingNote = "";
     }
   }
+
+  if (incomingNote || shared) $<HTMLDetailsElement>("text-input").open = true;
 
   if (incomingNote && view.settings().apiKey) {
     runFromInputs(incomingNote);

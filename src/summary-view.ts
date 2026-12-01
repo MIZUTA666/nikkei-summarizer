@@ -23,6 +23,9 @@ export interface SummaryView {
 
 /** タイトルが分からない記事用に、要約の最初の文から履歴の題を作る */
 function titleFromSummary(md: string): string {
+  // スクショからの要約では1行目に「# 見出し」が付く
+  const heading = md.match(/^#\s+(.+)$/m);
+  if (heading) return heading[1].trim();
   const line = md
     .split("\n")
     .map((l) => l.replace(/^[#\-*>\s\d.]+/, "").replace(/\*\*/g, "").trim())
@@ -111,7 +114,8 @@ export async function createSummaryView(): Promise<SummaryView> {
     lastMarkdown = "";
     lastTitle = article.title;
 
-    if (article.body.length < 200) {
+    const imageCount = article.images?.length ?? 0;
+    if (!imageCount && article.body.length < 200) {
       showError(
         "本文が短すぎます（200字未満）。有料会員としてログインした状態で記事を開き、本文全体を選択してから送ってください。",
       );
@@ -123,7 +127,7 @@ export async function createSummaryView(): Promise<SummaryView> {
     infoEl.hidden = false;
     infoEl.innerHTML =
       `<div class="info-title">${esc(article.title || "（タイトル不明）")}</div>` +
-      `<div>${esc(sourceNote)}・${article.body.length.toLocaleString()}字 → ${esc(preset.name)}／${LENGTH_LABELS[length].label}</div>`;
+      `<div>${esc(sourceNote)}・${imageCount ? `スクショ${imageCount}枚` : `${article.body.length.toLocaleString()}字`} → ${esc(preset.name)}／${LENGTH_LABELS[length].label}</div>`;
 
     setBusy(true);
     let frame = 0;
@@ -138,6 +142,9 @@ export async function createSummaryView(): Promise<SummaryView> {
       lastMarkdown = result.markdown;
       renderMarkdown(outputEl, result.markdown);
       outputActions.hidden = false;
+      if (!article.title) {
+        infoEl.querySelector(".info-title")!.textContent = titleFromSummary(result.markdown);
+      }
       infoEl.insertAdjacentHTML(
         "beforeend",
         `<div>${esc(result.model)}・入力${result.inputTokens.toLocaleString()}／出力${result.outputTokens.toLocaleString()}トークン ${formatCost(result.costJpy)}</div>`,

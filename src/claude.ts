@@ -1,7 +1,7 @@
 // Claude API 呼び出し（ストリーミング）
 
 import Anthropic from "@anthropic-ai/sdk";
-import { buildSystemPrompt, buildUserMessage, type Article } from "./prompt";
+import { buildSystemPrompt, buildUserContent, type Article } from "./prompt";
 import { JPY_PER_USD, PRICES, type Preset, type Settings } from "./settings";
 
 export interface SummarizeResult {
@@ -44,7 +44,7 @@ export function summarize(
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
     system: buildSystemPrompt(preset, lengthOverride),
-    messages: [{ role: "user", content: buildUserMessage(article) }],
+    messages: [{ role: "user", content: buildUserContent(article) }],
   });
 
   let text = "";

@@ -1,6 +1,6 @@
 // Service Worker：アプリ本体のキャッシュと、Androidの「共有」で送られた記事の受け取り
 
-const SHELL_CACHE = "shell-v1";
+const SHELL_CACHE = "shell-v2";
 const SHARE_CACHE = "share-target";
 const SHELL = ["./", "./index.html", "./settings.html", "./styles.css", "./app.js", "./settings.js", "./manifest.webmanifest"];
 

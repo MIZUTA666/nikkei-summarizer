@@ -1,12 +1,21 @@
 // プリセットから Claude へのプロンプトを組み立てる
 
+import type Anthropic from "@anthropic-ai/sdk";
 import { LENGTH_LABELS, type Preset } from "./settings";
+
+export interface ArticleImage {
+  mediaType: "image/jpeg" | "image/png";
+  /** base64（data: の接頭辞なし） */
+  data: string;
+}
 
 export interface Article {
   title: string;
   url: string;
   publishedAt?: string;
   body: string;
+  /** 日経アプリのスクリーンショット（本文の代わりに画像から読み取る場合） */
+  images?: ArticleImage[];
 }
 
 const STYLE_TEXT: Record<Preset["style"], string> = {
@@ -65,6 +74,30 @@ export function buildSystemPrompt(preset: Preset, lengthOverride?: number): stri
   }
 
   return lines.filter((l, i, arr) => !(l === "" && arr[i - 1] === "")).join("\n");
+}
+
+/** Claude に渡すユーザーメッセージ。スクショがあれば画像＋指示、なければ本文テキスト */
+export function buildUserContent(article: Article): string | Anthropic.Beta.BetaContentBlockParam[] {
+  if (!article.images?.length) return buildUserMessage(article);
+  return [
+    ...article.images.map(
+      (img): Anthropic.Beta.BetaContentBlockParam => ({
+        type: "image",
+        source: { type: "base64", media_type: img.mediaType, data: img.data },
+      }),
+    ),
+    {
+      type: "text",
+      text: [
+        `上の${article.images.length}枚の画像は、日本経済新聞（日経電子版アプリ）の1本の記事を上から順に撮ったスクリーンショットです。`,
+        "- 画像から記事の見出しと本文を読み取り、その内容を指定の形式でまとめてください。",
+        "- 出力の1行目には「# 記事の見出し」を書き、その後に指定のセクションを続けてください。",
+        "- ステータスバー、メニュー、ボタン、広告、関連記事、写真のキャプション以外の画面要素は無視してください。",
+        "- スクリーンショット同士で重なっている部分は1回分として扱ってください。順番が前後している場合は文章のつながりから正しい順に読んでください。",
+        "- 文字がつぶれて読めない箇所は推測で補わないでください。記事の途中が欠けているように見える場合は、最後に「※スクリーンショットに含まれていない部分がある可能性があります」と書いてください。",
+      ].join("\n"),
+    },
+  ];
 }
 
 export function buildUserMessage(article: Article): string {

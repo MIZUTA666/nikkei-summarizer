@@ -24,7 +24,17 @@
     <div id="notice" class="notice" hidden></div>
 
     <div class="field">
-      <span>記事本文</span>
+      <span>日経アプリのスクリーンショット</span>
+      <label class="pick button-like">📷 スクショを選ぶ（複数可）<input id="images" type="file" accept="image/*" multiple hidden></label>
+      <div id="thumbs" class="thumbs" hidden></div>
+      <div class="row" id="image-row" hidden>
+        <span id="image-count" class="hint"></span>
+        <button id="clear-images" class="small" type="button">画像をクリア</button>
+      </div>
+    </div>
+
+    <details class="text-input" id="text-input">
+      <summary>本文のテキストを貼り付ける場合</summary>
       <input id="title" type="text" placeholder="タイトル（任意）">
       <textarea id="body" rows="6" placeholder="記事の本文を貼り付け（メニューなどが混ざっていても大丈夫です）"></textarea>
       <div class="row">
@@ -32,7 +42,7 @@
         <button id="clear" class="small" type="button">クリア</button>
         <span id="char-count" class="hint"></span>
       </div>
-    </div>
+    </details>
 
     <div class="grid2 compact">
       <label class="field">
@@ -61,9 +71,9 @@
     <details class="howto" id="howto">
       <summary>記事の送り方</summary>
       <ol class="steps">
-        <li><b>ブックマークレット（おすすめ）</b>：記事ページのアドレスバーに「要約」と入力し、☆付きの候補をタップ。本文を自動で取り出して送ります。日経の記事は範囲選択できないことが多いため、この方法が確実です（設定画面で登録）。</li>
-        <li><b>共有（Android）</b>：本文を選択できるページなら、選択 →「共有」→「日経要約」でも送れます（アプリのインストールが必要）。</li>
-        <li><b>貼り付け</b>：本文をコピーして上の欄に貼り付け、「要約する」。</li>
+        <li><b>スクショ（日経アプリ・iPhone）</b>：日経アプリで記事を開き、スクショ（サイドボタン＋音量を上げるボタン）を撮りながら最後までスクロール → このアプリで「スクショを選ぶ」→ 撮った画像を上から順に選んで「要約する」。要約が終わったらスクショは削除して大丈夫です。</li>
+        <li><b>ブックマークレット（ブラウザ）</b>：ブラウザで日経の記事を開いているときは、アドレスバーに「要約」と入力して実行（設定画面で登録）。</li>
+        <li><b>貼り付け</b>：本文のテキストをコピーできる場合は「本文のテキストを貼り付ける場合」を開いて貼り付け。</li>
       </ol>
     </details>
   </section>
