@@ -53,9 +53,9 @@ export interface HistoryItem {
 }
 
 export const MODELS = [
-  { id: "claude-opus-5-5", label: "Claude Opus 5.5（高品質）" },
-  { id: "claude-sonnet-5-5", label: "Claude Sonnet 5.5（バランス）" },
-  { id: "claude-haiku-5-5", label: "Claude Haiku 5.5（高速・低コスト）" },
+  { id: "claude-haiku-5-5", label: "Haiku 5.5（速い・安い／約0.2円/本）" },
+  { id: "claude-sonnet-5-5", label: "Sonnet 5.5（バランス／約4円/本）" },
+  { id: "claude-opus-5-5", label: "Opus 5.5（高品質／約8円/本）" },
 ];
 
 /** 概算費用の表示用（USD / 100万トークン）。Haiku 5.5 は入力10万トークン以下の料金 */

@@ -37,11 +37,15 @@ const editing = (): Preset => settings.presets.find((p) => p.id === editingId) ?
 
 function bindGeneral() {
   const apiKey = $("apiKey");
-  const model = $("model");
+  const model = $<HTMLSelectElement>("model");
   const effort = $<HTMLSelectElement>("effort");
   const history = $("historyEnabled");
 
-  $("model-list").innerHTML = MODELS.map((m) => `<option value="${m.id}">${m.label}</option>`).join("");
+  // 以前に手入力した、一覧にないモデル名も選択肢として残す
+  const choices = MODELS.some((m) => m.id === settings.model)
+    ? MODELS
+    : [...MODELS, { id: settings.model, label: settings.model }];
+  model.innerHTML = choices.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.label)}</option>`).join("");
 
   apiKey.value = settings.apiKey;
   model.value = settings.model;
@@ -53,8 +57,7 @@ function bindGeneral() {
     scheduleSave();
   });
   model.addEventListener("change", () => {
-    settings.model = model.value.trim() || "claude-opus-5-5";
-    model.value = settings.model;
+    settings.model = model.value;
     scheduleSave();
   });
   effort.addEventListener("change", () => {
