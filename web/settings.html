@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>設定 - 日経記事サマライザー</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b3c74">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="options mobile">
+  <main class="wrap">
+    <header class="page-head">
+      <h1><a href="./" class="back">←</a> 設定</h1>
+      <span id="saved" class="saved" aria-live="polite"></span>
+    </header>
+
+    <section class="card">
+      <h2>Claude API</h2>
+      <label class="field">
+        <span>APIキー</span>
+        <div class="row">
+          <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+          <button id="toggle-key" class="small" type="button">表示</button>
+        </div>
+        <small class="hint">キーは <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a> で発行できます。この端末にだけ保存され、Claude API以外には送信されません。</small>
+      </label>
+      <div class="grid2">
+        <label class="field">
+          <span>モデル</span>
+          <input id="model" list="model-list" spellcheck="false">
+          <datalist id="model-list"></datalist>
+        </label>
+        <label class="field">
+          <span>思考の深さ（effort）</span>
+          <select id="effort">
+            <option value="low">low（速い・要約には十分）</option>
+            <option value="medium">medium</option>
+            <option value="high">high（じっくり）</option>
+          </select>
+        </label>
+      </div>
+      <label class="check"><input id="historyEnabled" type="checkbox"> 要約を履歴に保存する（直近50件・この端末のみ）</label>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2>要約の形式（プリセット）</h2>
+        <div class="row">
+          <button id="add-preset" class="small" type="button">複製して新規作成</button>
+          <button id="delete-preset" class="small danger" type="button">削除</button>
+        </div>
+      </div>
+      <label class="field">
+        <span>編集するプリセット</span>
+        <select id="preset-select"></select>
+      </label>
+
+      <div id="preset-editor">
+        <label class="field">
+          <span>名前</span>
+          <input id="p-name">
+        </label>
+
+        <div class="field">
+          <span>セクション（見出しと、そこに何を書くか）</span>
+          <ul id="sections" class="sections"></ul>
+          <button id="add-section" class="small" type="button">＋ セクションを追加</button>
+        </div>
+
+        <div class="grid2">
+          <label class="field">
+            <span>分量の既定値 <b id="p-length-label"></b></span>
+            <input id="p-length" type="range" min="1" max="5" step="1">
+            <small class="hint" id="p-length-guide"></small>
+          </label>
+          <label class="field">
+            <span>書き方</span>
+            <select id="p-style">
+              <option value="mixed">文章＋箇条書き</option>
+              <option value="bullets">箇条書き中心</option>
+              <option value="prose">文章中心</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>想定読者</span>
+            <input id="p-reader" placeholder="例：忙しいビジネスパーソン">
+          </label>
+          <label class="field">
+            <span>文体・トーン</span>
+            <input id="p-tone" placeholder="例：簡潔で客観的な常体">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>記事外の知識の扱い</span>
+          <select id="p-knowledge">
+            <option value="marked">背景・今後では補ってよいが「（補足）」と明記する</option>
+            <option value="article-only">記事の内容だけを使う（最も厳密）</option>
+            <option value="free">自由に補ってよい</option>
+          </select>
+        </label>
+        <label class="check"><input id="p-glossary" type="checkbox"> 最後に「用語解説」を付ける</label>
+        <label class="field">
+          <span>追加の指示（自由記述）</span>
+          <textarea id="p-extra" rows="3" placeholder="例：自社（半導体商社）への影響があれば必ず触れる／英語の見出しも付ける"></textarea>
+        </label>
+
+        <details class="preview">
+          <summary>Claudeに送られる指示文を確認</summary>
+          <pre id="prompt-preview"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>記事ページから1タップで送る（ブックマークレット）</h2>
+      <p class="hint">日経の記事ページで実行すると、本文を自動で取り出してこのアプリで要約します。範囲選択の手間が省けます。</p>
+      <ol class="steps">
+        <li>下の「コードをコピー」を押す</li>
+        <li>Chromeで適当なページを開き、メニューの☆でブックマークを追加</li>
+        <li>ブックマークを編集し、名前を「<b>要約</b>」、URL欄を全部消してコピーしたコードを貼り付けて保存</li>
+        <li>日経の記事を開いたら、アドレスバーに「要約」と入力し、候補に出る☆付きのブックマークをタップ</li>
+      </ol>
+      <div class="row wrap-row">
+        <button id="copy-bookmarklet" class="small" type="button">コードをコピー</button>
+      </div>
+      <textarea id="bookmarklet" rows="3" readonly></textarea>
+    </section>
+
+    <section class="card">
+      <h2>バックアップ</h2>
+      <div class="row wrap-row">
+        <button id="export" class="small" type="button">プリセットを書き出し(JSON)</button>
+        <label class="small button-like">プリセットを読み込み<input id="import" type="file" accept="application/json" hidden></label>
+        <button id="reset" class="small danger" type="button">プリセットを初期状態に戻す</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "nikkei-summarizer",
+  "version": "1.0.0",
+  "description": "日経電子版の記事をカスタム可能な形式で要約するChrome拡張",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "dompurify": "^3.5.0",
+    "marked": "^18.4.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module"
+}

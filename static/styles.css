@@ -1,0 +1,152 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --border: #dde1e6;
+  --text: #1c2026;
+  --muted: #66707c;
+  --accent: #0b3c74;
+  --accent-text: #ffffff;
+  --danger: #b42318;
+  --error-bg: #fdecea;
+  --radius: 8px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16191d;
+    --surface: #20242a;
+    --border: #343a42;
+    --text: #e7eaee;
+    --muted: #9aa4b0;
+    --accent: #6ea8ff;
+    --accent-text: #0d1117;
+    --danger: #ff8a80;
+    --error-bg: #3a1f1d;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.7 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+}
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+
+button, .button-like {
+  font: inherit;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover, .button-like:hover { border-color: var(--muted); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; flex: 1; }
+button.small, .button-like.small { padding: 3px 10px; font-size: 12px; }
+button.danger { color: var(--danger); }
+
+input, select, textarea {
+  font: inherit;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+input[type="checkbox"] { width: auto; }
+input[type="range"] { padding: 0; accent-color: var(--accent); }
+textarea { resize: vertical; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.row.between { justify-content: space-between; }
+.wrap-row { flex-wrap: wrap; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.field > span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.check { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.hint { color: var(--muted); font-size: 12px; }
+
+/* ---------- サイドパネル ---------- */
+.panel { padding: 0 14px 24px; }
+.bar {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  margin: 0 -14px 12px; padding: 6px 14px;
+}
+.tabs { display: flex; gap: 4px; }
+.tab { border: none; background: none; padding: 6px 10px; color: var(--muted); border-radius: 0; border-bottom: 2px solid transparent; }
+.tab.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.icon-btn { border: none; background: none; font-size: 18px; padding: 2px 6px; }
+
+.controls { margin-bottom: 12px; }
+.info { font-size: 12px; color: var(--muted); padding: 8px 10px; background: var(--surface); border-radius: var(--radius); margin-bottom: 12px; }
+.info-title { color: var(--text); font-weight: 600; font-size: 13px; }
+.error { background: var(--error-bg); color: var(--danger); padding: 8px 10px; border-radius: var(--radius); margin-bottom: 12px; font-size: 13px; }
+
+.output { margin-bottom: 12px; }
+.output.streaming::after { content: "▍"; color: var(--accent); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.md h2 { font-size: 15px; margin: 18px 0 6px; padding-left: 8px; border-left: 3px solid var(--accent); }
+.md h2:first-child { margin-top: 0; }
+.md h3 { font-size: 14px; margin: 12px 0 4px; }
+.md p { margin: 4px 0 8px; }
+.md ul, .md ol { margin: 4px 0 8px; padding-left: 20px; }
+.md li { margin: 2px 0; }
+.md strong { color: var(--text); }
+
+.paste { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 10px; }
+.paste summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.paste input, .paste textarea { margin-bottom: 8px; }
+
+.history { list-style: none; padding: 0; margin: 8px 0; }
+.history li button { width: 100%; text-align: left; display: flex; flex-direction: column; margin-bottom: 6px; background: var(--bg); }
+.h-title { font-weight: 600; font-size: 13px; }
+.h-meta { color: var(--muted); font-size: 11px; }
+.history-title { font-size: 15px; margin: 10px 0 6px; }
+
+/* ---------- 設定画面 ---------- */
+.options .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+.page-head { display: flex; align-items: baseline; justify-content: space-between; }
+.page-head h1 { font-size: 20px; margin: 0 0 16px; }
+.saved { color: var(--muted); font-size: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+.card h2 { font-size: 15px; margin: 0 0 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+
+.sections { list-style: none; padding: 0; margin: 0 0 8px; }
+.section-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; margin-bottom: 8px; }
+.section-item .row { margin-bottom: 6px; }
+.section-item .s-title { font-weight: 600; }
+.section-item.disabled { opacity: .55; }
+
+.preview summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.preview pre { white-space: pre-wrap; font-size: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; max-height: 360px; overflow: auto; }
+
+/* ---------- Web版（スマホ） ---------- */
+.notice { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: var(--radius); margin-bottom: 12px; font-size: 13px; }
+.steps { padding-left: 20px; margin: 6px 0 10px; font-size: 13px; }
+.steps li { margin-bottom: 6px; }
+.howto { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 10px; }
+.howto summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.back { text-decoration: none; margin-right: 4px; }
+.grid2.compact { gap: 0 12px; }
+.mobile .field textarea, .mobile .field input[type="text"] { margin-bottom: 6px; }
+#bookmarklet { font-family: ui-monospace, monospace; font-size: 11px; margin-top: 8px; }
+.mobile { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+/* iOSで入力欄にフォーカスしたとき画面が拡大されないよう16px以上にする */
+@media (pointer: coarse) {
+  .mobile input, .mobile select, .mobile textarea { font-size: 16px; }
+  .mobile .grid2 { grid-template-columns: 1fr; }
+  .mobile button { padding: 8px 14px; }
+  .mobile button.small { padding: 6px 12px; font-size: 13px; }
+}
+.mobile .icon-btn { text-decoration: none; color: var(--text); }

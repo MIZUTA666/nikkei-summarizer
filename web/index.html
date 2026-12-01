@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>日経記事サマライザー</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/192.png">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <meta name="theme-color" content="#0b3c74">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="panel mobile">
+  <header class="bar">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="summary" role="tab">要約</button>
+      <button class="tab" data-tab="history" role="tab">履歴</button>
+    </nav>
+    <a href="settings.html" class="icon-btn" title="設定">⚙</a>
+  </header>
+
+  <section id="tab-summary" class="tab-body">
+    <div id="error" class="error" hidden></div>
+    <div id="notice" class="notice" hidden></div>
+
+    <div class="field">
+      <span>記事本文</span>
+      <input id="title" type="text" placeholder="タイトル（任意）">
+      <textarea id="body" rows="6" placeholder="記事の本文を貼り付け（メニューなどが混ざっていても大丈夫です）"></textarea>
+      <div class="row">
+        <button id="paste" class="small" type="button">クリップボードから貼り付け</button>
+        <button id="clear" class="small" type="button">クリア</button>
+        <span id="char-count" class="hint"></span>
+      </div>
+    </div>
+
+    <div class="grid2 compact">
+      <label class="field">
+        <span>形式</span>
+        <select id="preset"></select>
+      </label>
+      <label class="field">
+        <span>分量 <b id="length-label"></b></span>
+        <input id="length" type="range" min="1" max="5" step="1">
+      </label>
+    </div>
+    <div class="row">
+      <button id="run" class="primary">要約する</button>
+      <button id="stop" hidden>停止</button>
+    </div>
+
+    <div id="article-info" class="info" hidden></div>
+    <article id="output" class="output md"></article>
+
+    <div id="output-actions" class="row wrap-row" hidden>
+      <button id="copy" class="small">Markdownをコピー</button>
+      <button id="copy-text" class="small">テキストをコピー</button>
+      <button id="share" class="small" hidden>共有</button>
+    </div>
+
+    <details class="howto" id="howto">
+      <summary>記事の送り方</summary>
+      <ol class="steps">
+        <li><b>共有（Android）</b>：このアプリをホーム画面に追加（インストール）しておき、日経の記事で本文を長押し →「すべて選択」→「共有」→「日経要約」。自動で要約が始まります。</li>
+        <li><b>ブックマークレット</b>：記事ページのアドレスバーに「要約」と入力して実行。本文だけを取り出して送ります（設定画面で登録）。</li>
+        <li><b>貼り付け</b>：本文をコピーして上の欄に貼り付け、「要約する」。</li>
+      </ol>
+    </details>
+  </section>
+
+  <section id="tab-history" class="tab-body" hidden>
+    <div class="row between">
+      <span class="hint">直近50件まで、この端末にだけ保存されます。</span>
+      <button id="clear-history" class="small">全削除</button>
+    </div>
+    <ul id="history-list" class="history"></ul>
+    <div id="history-view" hidden>
+      <button id="history-back" class="small">← 一覧に戻る</button>
+      <h2 id="history-title" class="history-title"></h2>
+      <div id="history-meta" class="info"></div>
+      <article id="history-output" class="output md"></article>
+      <div class="row"><button id="history-copy" class="small">Markdownをコピー</button></div>
+    </div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
