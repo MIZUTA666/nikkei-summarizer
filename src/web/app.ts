@@ -112,7 +112,7 @@ function takeHashPayload(): ExtractResult | null {
     incomingNote = "共有で受け取った本文";
     if (text.length < 200) {
       showNotice(
-        "記事のURLだけが届きました。日経の本文は会員ログインが必要なため、URLからは読み取れません。記事の本文を長押し →「すべて選択」→「共有」で送ってください。",
+        "記事のURLだけが届きました。日経の本文は会員ログインが必要なため、URLからは読み取れません。記事ページでブックマークレット「要約」を実行してください（登録方法は⚙の設定画面）。",
       );
       incomingNote = "";
     }
