@@ -2,6 +2,13 @@
 
 import "../options";
 import { extractArticle } from "../extract";
+import { registerServiceWorker } from "./sw-register";
+
+declare const __BUILD_TIME__: string;
+
+registerServiceWorker();
+document.getElementById("build-version")!.textContent =
+  `バージョン：${new Date(__BUILD_TIME__).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })} 更新`;
 
 const appUrl = new URL("./", location.href).href;
 

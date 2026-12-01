@@ -3,6 +3,7 @@
 import type { ExtractResult } from "../extract";
 import type { ArticleImage } from "../prompt";
 import { fileToImages, MAX_IMAGES } from "./images";
+import { registerServiceWorker } from "./sw-register";
 import { createSummaryView } from "../summary-view";
 import { $, initTabsAndHistory } from "../ui";
 
@@ -190,7 +191,5 @@ function takeHashPayload(): ExtractResult | null {
     showNotice("記事を受け取りました。設定画面でAPIキーを入力してから「要約する」を押してください。");
   }
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(console.error);
-  }
+  registerServiceWorker();
 })();
