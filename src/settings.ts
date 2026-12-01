@@ -210,8 +210,11 @@ export async function loadHistory(): Promise<HistoryItem[]> {
 
 export async function addHistory(item: HistoryItem): Promise<void> {
   const history = await loadHistory();
-  // 同じ記事・同じプリセットの古い要約は置き換える
-  const rest = history.filter((h) => !(h.url === item.url && h.presetName === item.presetName));
+  // 同じ記事（URLが同じ）・同じプリセットの古い要約は置き換える。
+  // スクショや貼り付けの要約はURLがなく同じ記事か判定できないので、置き換えずに残す
+  const rest = item.url
+    ? history.filter((h) => !(h.url === item.url && h.presetName === item.presetName))
+    : history;
   await kvSet("history", [item, ...rest].slice(0, HISTORY_LIMIT));
 }
 
