@@ -218,6 +218,19 @@ export async function addHistory(item: HistoryItem): Promise<void> {
   await kvSet("history", [item, ...rest].slice(0, HISTORY_LIMIT));
 }
 
+export async function deleteHistory(id: string): Promise<void> {
+  const history = await loadHistory();
+  await kvSet("history", history.filter((h) => h.id !== id));
+}
+
+/** 削除を取り消したときに、元の位置（日時順）に戻す */
+export async function restoreHistory(item: HistoryItem): Promise<void> {
+  const history = (await loadHistory()).filter((h) => h.id !== item.id);
+  history.push(item);
+  history.sort((a, b) => b.createdAt - a.createdAt);
+  await kvSet("history", history.slice(0, HISTORY_LIMIT));
+}
+
 export async function clearHistory(): Promise<void> {
   await kvSet("history", []);
 }

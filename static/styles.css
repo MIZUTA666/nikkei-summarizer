@@ -107,7 +107,14 @@ textarea { resize: vertical; }
 .paste input, .paste textarea { margin-bottom: 8px; }
 
 .history { list-style: none; padding: 0; margin: 8px 0; }
-.history li button { width: 100%; text-align: left; display: flex; flex-direction: column; margin-bottom: 6px; background: var(--bg); }
+.h-date { font-size: 12px; font-weight: 600; color: var(--muted); margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.h-date:first-child { margin-top: 4px; }
+.h-item { display: flex; gap: 6px; align-items: stretch; margin-bottom: 6px; }
+.h-open { flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; background: var(--bg); white-space: normal; }
+.h-del { flex: none; width: 40px; padding: 0; color: var(--muted); background: var(--bg); font-size: 16px; }
+.h-del:hover { color: var(--danger); }
+.toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 12px; align-items: center; background: var(--text); color: var(--bg); padding: 8px 8px 8px 14px; border-radius: 10px; font-size: 13px; box-shadow: 0 4px 16px rgb(0 0 0 / .25); z-index: 10; white-space: nowrap; }
+.toast button { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 40%, transparent); padding: 4px 10px; font-size: 13px; }
 .h-title { font-weight: 600; font-size: 13px; }
 .h-meta { color: var(--muted); font-size: 11px; }
 .history-title { font-size: 15px; margin: 10px 0 6px; }
